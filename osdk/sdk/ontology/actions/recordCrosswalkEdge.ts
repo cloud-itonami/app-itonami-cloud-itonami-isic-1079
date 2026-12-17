@@ -8,13 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace dispatchLogisticsShipment {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    carrierName: {
-      displayName: 'CarrierName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,29 +29,17 @@ export namespace dispatchLogisticsShipment {
       nullable: false;
       type: 'timestamp';
     };
-    dispatchedAt: {
-      displayName: 'DispatchedAt';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    estimatedDeliveryDate: {
-      displayName: 'EstimatedDeliveryDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,23 +53,35 @@ export namespace dispatchLogisticsShipment {
       nullable: false;
       type: 'string';
     };
-    isDelivered: {
-      displayName: 'IsDelivered';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    shipmentId: {
-      displayName: 'ShipmentId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    totalUnits: {
-      displayName: 'TotalUnits';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace dispatchLogisticsShipment {
   };
 
   /**
-   * Creates a shipment record, assigns a carrier, and records the dispatch timestamp for a set of finished packaging units.
+   * Record a verified crosswalk edge from ISIC-1079.
    */
   export interface Params {
-    readonly carrierName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly estimatedDeliveryDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly shipmentId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalUnits?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace dispatchLogisticsShipment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a shipment record, assigns a carrier, and records the dispatch timestamp for a set of finished packaging units.
+     * Record a verified crosswalk edge from ISIC-1079.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: dispatchLogisticsShipment.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<dispatchLogisticsShipment.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a shipment record, assigns a carrier, and records the dispatch timestamp for a set of finished packaging units.
+ * Record a verified crosswalk edge from ISIC-1079.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} carrierName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [estimatedDeliveryDate]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
- * @param {ActionParam.PrimitiveType<"string">} shipmentId
- * @param {ActionParam.PrimitiveType<"integer">} [totalUnits]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface dispatchLogisticsShipment extends ActionDefinition<dispatchLogisticsShipment.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'dispatchLogisticsShipment';
-    description: 'Creates a shipment record, assigns a carrier, and records the dispatch timestamp for a set of finished packaging units.';
-    displayName: 'Dispatch Logistics Shipment';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-1079.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      LogisticsShipment: {
+      Isic1079CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: dispatchLogisticsShipment.ParamsDefinition;
-    rid: 'ri.action.dispatch-logistics-shipment';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'dispatch-logistics-shipment';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: dispatchLogisticsShipment.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'dispatchLogisticsShipment';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'dispatch-logistics-shipment';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const dispatchLogisticsShipment: dispatchLogisticsShipment = {
-  apiName: 'dispatchLogisticsShipment',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'dispatch-logistics-shipment',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

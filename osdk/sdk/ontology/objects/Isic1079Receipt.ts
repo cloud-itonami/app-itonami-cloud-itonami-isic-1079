@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RawMaterialBatch } from './RawMaterialBatch.js';
-import type { ProductionRun } from './ProductionRun.js';
+import type { Isic1079SchemeEntry } from './Isic1079SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FormulaDefinition {
+export namespace Isic1079Receipt {
   export type PropertyKeys =
-    | 'blendDurationSeconds'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'formulaCode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'productName'
-    | 'targetBatchSizeKg'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'version';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly consumedBatches: RawMaterialBatch.ObjectSet;
-    readonly productionRuns: $SingleLinkAccessor<ProductionRun>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1079SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlendDurationSeconds'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blendDurationSeconds: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,9 @@ export namespace FormulaDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FormulaCode'
-     */
-    readonly formulaCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +70,39 @@ export namespace FormulaDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductName'
+     *   display name: 'ReceiptId'
      */
-    readonly productName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TargetBatchSizeKg'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetBatchSizeKg: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace FormulaDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'Version'
+     *   display name: 'VerifiedAt'
      */
-    readonly version: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FormulaDefinition, FormulaDefinition.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1079Receipt, Isic1079Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FormulaDefinition.Props = keyof FormulaDefinition.Props,
-  > = $Osdk.Instance<FormulaDefinition, OPTIONS, K>;
+    K extends keyof Isic1079Receipt.Props = keyof Isic1079Receipt.Props,
+  > = $Osdk.Instance<Isic1079Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FormulaDefinition.Props = keyof FormulaDefinition.Props,
+    K extends keyof Isic1079Receipt.Props = keyof Isic1079Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FormulaDefinition extends $ObjectTypeDefinition {
+export interface Isic1079Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FormulaDefinition';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1079Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FormulaDefinition.ObjectSet;
-    props: FormulaDefinition.Props;
-    linksType: FormulaDefinition.Links;
-    strictProps: FormulaDefinition.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FormulaDefinition';
-    description: 'A versioned recipe specifying ingredient ratios, tolerances, and process parameters for a particular seasoning or soup-mix product.';
-    displayName: 'Formula Definition';
+    objectSet: Isic1079Receipt.ObjectSet;
+    props: Isic1079Receipt.Props;
+    linksType: Isic1079Receipt.Links;
+    strictProps: Isic1079Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1079Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1079.';
+    displayName: 'ISIC-1079 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface FormulaDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consumedBatches: $ObjectMetadata.Link<RawMaterialBatch, true>;
-      productionRuns: $ObjectMetadata.Link<ProductionRun, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1079SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlendDurationSeconds'
+       *   display name: 'CanonicalTargetId'
        */
-      blendDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,9 @@ export interface FormulaDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FormulaCode'
-       */
-      formulaCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +205,39 @@ export interface FormulaDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductName'
+       *   display name: 'ReceiptId'
        */
-      productName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetBatchSizeKg'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetBatchSizeKg: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface FormulaDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Version'
+       *   display name: 'VerifiedAt'
        */
-      version: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FormulaDefinition';
+    rid: 'ri.Isic1079Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FormulaDefinition = {
+export const Isic1079Receipt = {
   type: 'object',
-  apiName: 'FormulaDefinition',
+  apiName: 'Isic1079Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FormulaDefinition',
+    rid: 'ri.Isic1079Receipt',
   },
-} satisfies FormulaDefinition & { internalDoNotUseMetadata: { rid: string } } as FormulaDefinition;
+} satisfies Isic1079Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1079Receipt;
